@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Form extends Model
+{
+    protected $fillable = ['title'];
+
+    public function fields()
+    {
+        return $this->hasMany(FormField::class)->orderBy('position');
+    }
+
+    public function submissions()
+    {
+        return $this->hasMany(Submission::class);
+    }
+}
